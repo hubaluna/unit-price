@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ціна за кг/л">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <title>Ціна за кг / л</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2334c759'/%3E%3Cstop offset='1' stop-color='%231f9d4c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 36c-7.7 0-14 6.3-14 14 0 3.2 1.1 6.1 2.9 8.5L56 76l-10 56a12 12 0 0 0 11.8 14h64.4a12 12 0 0 0 11.8-14l-10-56-22.9-17.5A14 14 0 0 0 104 50c0-7.7-6.3-14-14-14zm0 10a4 4 0 1 1 0 8 4 4 0 0 1 0-8z' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M62 82h56' stroke='%23fff' stroke-width='8' stroke-linecap='round' opacity='.55'/%3E%3Ctext x='90' y='125' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='34' font-weight='700' fill='%23fff'%3E%E2%82%B4%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D0%A6%D1%96%D0%BD%D0%B0%20%D0%B7%D0%B0%20%D0%BA%D0%B3%20%2F%20%D0%BB%22%2C%22short_name%22%3A%22%D0%A6%D1%96%D0%BD%D0%B0%20%D0%B7%D0%B0%20%D0%BA%D0%B3%2F%D0%BB%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%23f2f2f7%22%2C%22theme_color%22%3A%22%23f2f2f7%22%7D">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --field: #f2f2f7;
+      --field-focus: #e9e9ef;
+      --segment-bg: #ebebf0;
+      --segment-active: #ffffff;
+      --separator: rgba(60, 60, 67, 0.12);
+      --text: #1c1c1e;
+      --text-secondary: #6e6e73;
+      --text-placeholder: #9898a0;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.1);
+      --best-bg: #eaf7ef;
+      --best-border: rgba(48, 176, 98, 0.35);
+      --best-text: #1f8a4c;
+      --best-badge-bg: rgba(31, 138, 76, 0.14);
+      --worse-text: #c94a38;
+      --neutral-badge-bg: rgba(110, 110, 115, 0.14);
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
+      --switch-off: #d1d1d6;
+      --switch-on: #34c759;
+      --radius-card: 16px;
+      --radius-field: 11px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --card: #1e1e22;
+        --field: #2a2a30;
+        --field-focus: #32323a;
+        --segment-bg: #2a2a30;
+        --segment-active: #3d3d46;
+        --separator: rgba(235, 235, 245, 0.1);
+        --text: #e8e8ed;
+        --text-secondary: #9898a0;
+        --text-placeholder: #6c6c74;
+        --accent: #4da3ff;
+        --accent-soft: rgba(77, 163, 255, 0.14);
+        --best-bg: rgba(52, 199, 109, 0.13);
+        --best-border: rgba(82, 201, 130, 0.32);
+        --best-text: #52c982;
+        --best-badge-bg: rgba(82, 201, 130, 0.18);
+        --worse-text: #e88374;
+        --neutral-badge-bg: rgba(152, 152, 160, 0.18);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --switch-off: #39393f;
+        --switch-on: #30b863;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding-top: calc(16px + env(safe-area-inset-top));
+      padding-right: calc(16px + env(safe-area-inset-right));
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      padding-left: calc(16px + env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .clear-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 6px;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .clear-btn:active {
+      opacity: 0.55;
+      background: var(--accent-soft);
+    }
+
+    /* 1:1 Toggle Card */
+    .ratio-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ratio-card[hidden] {
+      display: none;
+    }
+
+    .ratio-label {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ratio-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      z-index: 2;
+      font-size: 16px;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: var(--switch-off);
+      border-radius: 999px;
+      transition: background-color 0.22s ease;
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 2px;
+      top: 2px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--switch-on);
+    }
+
+    .switch input:checked + .switch-track::before {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Cards list */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 12px 14px 14px;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card.is-best {
+      background: var(--best-bg);
+      border-color: var(--best-border);
+    }
+
+    /* Card top row */
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -4px -8px -2px 0;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .name-input::placeholder {
+      color: var(--text-placeholder);
+      font-weight: 500;
+    }
+
+    .name-input:focus {
+      background: var(--field);
+    }
+
+    .remove-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .remove-btn:active {
+      background: var(--field);
+      color: var(--text);
+    }
+
+    /* Inputs grid */
+    .fields-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-left: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--field);
+      border-radius: var(--radius-field);
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap:focus-within {
+      background: var(--field-focus);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+
+    .num-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      padding: 11px 12px;
+      outline: none;
+      border-radius: var(--radius-field);
+    }
+
+    .num-input.has-suffix {
+      padding-right: 40px;
+    }
+
+    .num-input::placeholder {
+      color: var(--text-placeholder);
+      font-weight: 400;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 11px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Segmented unit selector */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--segment-bg);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 4px;
+      min-height: 34px;
+      border-radius: 7.5px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .seg-btn[aria-checked="true"] {
+      background: var(--segment-active);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-seg);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    /* Result row */
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--separator);
+      min-height: 38px;
+      flex-wrap: wrap;
+    }
+
+    .result-price {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .card.is-best .result-price {
+      color: var(--best-text);
+    }
+
+    .result-price.is-empty {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .result-meta {
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--text-secondary);
+      margin-left: auto;
+    }
+
+    .result-meta.is-worse {
+      color: var(--worse-text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-best {
+      background: var(--best-badge-bg);
+      color: var(--best-text);
+    }
+
+    .badge-equal {
+      background: var(--neutral-badge-bg);
+      color: var(--text-secondary);
+    }
+
+    /* Add button */
+    .add-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 2px;
+      border: 1px solid var(--separator);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.99);
+      background: var(--field);
+    }
+
+    .footer-note {
+      margin: 2px 4px 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="title">Ціна за кг / л</h1>
+      <button type="button" class="clear-btn" id="clear-btn">Очистити все</button>
+    </header>
+
+    <div class="ratio-card" id="ratio-card" hidden>
+      <label class="ratio-label" for="compare-1to1">
+        Порівнювати кг і л як 1:1
+        <span class="ratio-sub">Спільний рейтинг для ваги й обʼєму</span>
+      </label>
+      <span class="switch">
+        <input type="checkbox" id="compare-1to1" role="switch">
+        <span class="switch-track" aria-hidden="true"></span>
+      </span>
+    </div>
+
+    <section class="cards" id="cards" aria-label="Товари для порівняння"></section>
+
+    <button type="button" class="add-btn" id="add-btn">+ Додати товар</button>
+    <p class="footer-note">Дані зберігаються на цьому пристрої. Підтримуються крапка й кома.</p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "unit-price-calc:v1";
+      const VALID_UNITS = ["g", "kg", "ml", "l"];
+      const UNIT_META = {
+        g: { label: "г", group: "weight", factor: 1000, per: "грн/кг", groupShort: "кг" },
+        kg: { label: "кг", group: "weight", factor: 1, per: "грн/кг", groupShort: "кг" },
+        ml: { label: "мл", group: "volume", factor: 1000, per: "грн/л", groupShort: "л" },
+        l: { label: "л", group: "volume", factor: 1, per: "грн/л", groupShort: "л" }
+      };
+
+      const priceFmt = new Intl.NumberFormat("uk-UA", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+      const diffPriceFmt = new Intl.NumberFormat("uk-UA", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      const pctFmt = new Intl.NumberFormat("uk-UA", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 1
+      });
+
+      const cardsEl = document.getElementById("cards");
+      const addBtn = document.getElementById("add-btn");
+      const clearBtn = document.getElementById("clear-btn");
+      const ratioCardEl = document.getElementById("ratio-card");
+      const compareToggle = document.getElementById("compare-1to1");
+
+      let nextId = 1;
+      let state = loadState();
+      let cardNodes = new Map();
+
+      function makeItem(unit, price = "", amount = "", name = "") {
+        return {
+          id: String(nextId++),
+          name: String(name || ""),
+          price: String(price || ""),
+          amount: String(amount || ""),
+          unit: VALID_UNITS.includes(unit) ? unit : "g"
+        };
+      }
+
+      function defaultState() {
+        return {
+          items: [
+            makeItem("g"),
+            makeItem("kg")
+          ],
+          compare1to1: false
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) {
+            return defaultState();
+          }
+          const items = parsed.items.map((it) =>
+            makeItem(
+              it && VALID_UNITS.includes(it.unit) ? it.unit : "g",
+              it && typeof it.price === "string" ? it.price : "",
+              it && typeof it.amount === "string" ? it.amount : "",
+              it && typeof it.name === "string" ? it.name : ""
+            )
+          );
+          return {
+            items,
+            compare1to1: Boolean(parsed.compare1to1)
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            items: state.items.map(({ name, price, amount, unit }) => ({
+              name, price, amount, unit
+            })),
+            compare1to1: state.compare1to1
+          }));
+        } catch {
+          // Ignore storage quota or private mode errors
+        }
+      }
+
+      function parseNum(raw) {
+        if (typeof raw !== "string") return NaN;
+        const cleaned = raw.replace(/\s+/g, "").replace(",", ".");
+        if (!cleaned) return NaN;
+        const val = Number(cleaned);
+        return Number.isFinite(val) ? val : NaN;
+      }
+
+      function getPlaceholders(index) {
+        if (index === 0) return { price: "250", amount: "300" };
+        if (index === 1) return { price: "1000", amount: "1,7" };
+        return { price: "0", amount: "0" };
+      }
+
+      function createCardElement(item, index) {
+        const ph = getPlaceholders(index);
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.id = item.id;
+
+        // Top row: name + delete button
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "name-input";
+        nameInput.placeholder = `Товар ${index + 1}`;
+        nameInput.value = item.name;
+        nameInput.autocomplete = "off";
+        nameInput.setAttribute("aria-label", `Назва товару ${index + 1}`);
+        nameInput.addEventListener("input", () => {
+          item.name = nameInput.value;
+          saveState();
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-btn";
+        removeBtn.setAttribute("aria-label", `Видалити товар ${index + 1}`);
+        removeBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+        removeBtn.addEventListener("click", () => handleRemove(item.id));
+
+        head.append(nameInput, removeBtn);
+
+        // Numeric fields row
+        const fieldsRow = document.createElement("div");
+        fieldsRow.className = "fields-row";
+
+        const priceField = document.createElement("div");
+        priceField.className = "field";
+        const priceLabel = document.createElement("label");
+        priceLabel.className = "field-label";
+        priceLabel.htmlFor = `price-${item.id}`;
+        priceLabel.textContent = "Ціна";
+        const priceWrap = document.createElement("div");
+        priceWrap.className = "input-wrap";
+        const priceInput = document.createElement("input");
+        priceInput.type = "text";
+        priceInput.id = `price-${item.id}`;
+        priceInput.className = "num-input has-suffix";
+        priceInput.inputMode = "decimal";
+        priceInput.placeholder = ph.price;
+        priceInput.value = item.price;
+        priceInput.autocomplete = "off";
+        priceInput.enterKeyHint = "next";
+        priceInput.addEventListener("input", () => {
+          item.price = priceInput.value;
+          saveState();
+          updateCalculations();
+        });
+        const priceSuffix = document.createElement("span");
+        priceSuffix.className = "input-suffix";
+        priceSuffix.textContent = "грн";
+        priceWrap.append(priceInput, priceSuffix);
+        priceField.append(priceLabel, priceWrap);
+
+        const amountField = document.createElement("div");
+        amountField.className = "field";
+        const amountLabel = document.createElement("label");
+        amountLabel.className = "field-label";
+        amountLabel.htmlFor = `amount-${item.id}`;
+        amountLabel.textContent = "Вага / обʼєм";
+        const amountWrap = document.createElement("div");
+        amountWrap.className = "input-wrap";
+        const amountInput = document.createElement("input");
+        amountInput.type = "text";
+        amountInput.id = `amount-${item.id}`;
+        amountInput.className = "num-input has-suffix";
+        amountInput.inputMode = "decimal";
+        amountInput.placeholder = ph.amount;
+        amountInput.value = item.amount;
+        amountInput.autocomplete = "off";
+        amountInput.enterKeyHint = "done";
+        amountInput.addEventListener("input", () => {
+          item.amount = amountInput.value;
+          saveState();
+          updateCalculations();
+        });
+        const amountSuffix = document.createElement("span");
+        amountSuffix.className = "input-suffix";
+        amountSuffix.textContent = UNIT_META[item.unit].label;
+        amountWrap.append(amountInput, amountSuffix);
+        amountField.append(amountLabel, amountWrap);
+
+        fieldsRow.append(priceField, amountField);
+
+        // Segmented unit switcher
+        const segmented = document.createElement("div");
+        segmented.className = "segmented";
+        segmented.setAttribute("role", "radiogroup");
+        segmented.setAttribute("aria-label", `Одиниці виміру для товару ${index + 1}`);
+
+        const segButtons = {};
+        for (const u of VALID_UNITS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn";
+          btn.textContent = UNIT_META[u].label;
+          btn.dataset.unit = u;
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", item.unit === u ? "true" : "false");
+          btn.addEventListener("click", () => {
+            if (item.unit === u) return;
+            item.unit = u;
+            saveState();
+            for (const key of VALID_UNITS) {
+              segButtons[key].setAttribute("aria-checked", key === u ? "true" : "false");
+            }
+            amountSuffix.textContent = UNIT_META[u].label;
+            updateCalculations();
+          });
+          segButtons[u] = btn;
+          segmented.appendChild(btn);
+        }
+
+        // Result row
+        const resultRow = document.createElement("div");
+        resultRow.className = "result-row";
+        const resultPrice = document.createElement("span");
+        resultPrice.className = "result-price is-empty";
+        resultPrice.textContent = "—";
+        const resultMeta = document.createElement("span");
+        resultMeta.className = "result-meta";
+        resultRow.append(resultPrice, resultMeta);
+
+        card.append(head, fieldsRow, segmented, resultRow);
+
+        cardNodes.set(item.id, {
+          card,
+          nameInput,
+          priceInput,
+          amountInput,
+          amountSuffix,
+          segButtons,
+          resultPrice,
+          resultMeta
+        });
+
+        return card;
+      }
+
+      function renderCards() {
+        cardNodes.clear();
+        cardsEl.textContent = "";
+        const frag = document.createDocumentFragment();
+        state.items.forEach((item, index) => {
+          frag.appendChild(createCardElement(item, index));
+        });
+        cardsEl.appendChild(frag);
+        compareToggle.checked = state.compare1to1;
+        updateCalculations();
+      }
+
+      function updateCalculations() {
+        const hasWeight = state.items.some((it) => UNIT_META[it.unit].group === "weight");
+        const hasVolume = state.items.some((it) => UNIT_META[it.unit].group === "volume");
+        const isMixed = hasWeight && hasVolume;
+
+        ratioCardEl.hidden = !isMixed;
+
+        const computed = state.items.map((item) => {
+          const meta = UNIT_META[item.unit];
+          const price = parseNum(item.price);
+          const amount = parseNum(item.amount);
+          const valid = Number.isFinite(price) && price > 0 && Number.isFinite(amount) && amount > 0;
+          const unitPrice = valid ? (price / amount) * meta.factor : NaN;
+          return {
+            item,
+            meta,
+            valid,
+            unitPrice,
+            group: isMixed && state.compare1to1 ? "all" : meta.group
+          };
+        });
+
+        // Compute group stats
+        const stats = {};
+        for (const entry of computed) {
+          if (!entry.valid) continue;
+          const g = entry.group;
+          if (!stats[g]) {
+            stats[g] = { count: 0, min: Infinity, max: -Infinity };
+          }
+          stats[g].count += 1;
+          if (entry.unitPrice < stats[g].min) stats[g].min = entry.unitPrice;
+          if (entry.unitPrice > stats[g].max) stats[g].max = entry.unitPrice;
+        }
+
+        const EPS = 1e-9;
+
+        for (const entry of computed) {
+          const nodes = cardNodes.get(entry.item.id);
+          if (!nodes) continue;
+
+          nodes.card.classList.remove("is-best");
+          nodes.resultMeta.className = "result-meta";
+          nodes.resultMeta.textContent = "";
+
+          if (!entry.valid) {
+            nodes.resultPrice.className = "result-price is-empty";
+            nodes.resultPrice.textContent = "Введіть ціну й кількість";
+            continue;
+          }
+
+          nodes.resultPrice.className = "result-price";
+          nodes.resultPrice.textContent = `${priceFmt.format(entry.unitPrice)} ${entry.meta.per}`;
+
+          const gStat = stats[entry.group];
+          if (!gStat || gStat.count < 2) {
+            continue;
+          }
+
+          const allEqual = Math.abs(gStat.max - gStat.min) <= EPS * Math.max(1, gStat.min);
+          if (allEqual) {
+            const badge = document.createElement("span");
+            badge.className = "badge badge-equal";
+            badge.textContent = "Однакова ціна";
+            nodes.resultMeta.appendChild(badge);
+            continue;
+          }
+
+          const isBest = Math.abs(entry.unitPrice - gStat.min) <= EPS * Math.max(1, gStat.min);
+          if (isBest) {
+            nodes.card.classList.add("is-best");
+            const badge = document.createElement("span");
+            badge.className = "badge badge-best";
+            if (isMixed && !state.compare1to1) {
+              badge.textContent = `Найвигідніше · ${entry.meta.groupShort}`;
+            } else {
+              badge.textContent = "Найвигідніше";
+            }
+            nodes.resultMeta.appendChild(badge);
+          } else {
+            const diffAbs = entry.unitPrice - gStat.min;
+            const diffPct = (diffAbs / gStat.min) * 100;
+            const unitLabel = isMixed && state.compare1to1 ? "грн/од." : entry.meta.per;
+            nodes.resultMeta.classList.add("is-worse");
+            nodes.resultMeta.textContent = `+${diffPriceFmt.format(diffAbs)} ${unitLabel} · +${pctFmt.format(diffPct)}%`;
+          }
+        }
+      }
+
+      function handleAdd() {
+        const lastUnit = state.items.length > 0 ? state.items[state.items.length - 1].unit : "g";
+        const newItem = makeItem(lastUnit);
+        state.items.push(newItem);
+        saveState();
+        const card = createCardElement(newItem, state.items.length - 1);
+        cardsEl.appendChild(card);
+        updateCalculations();
+        const nodes = cardNodes.get(newItem.id);
+        if (nodes) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          nodes.priceInput.focus({ preventScroll: true });
+        }
+      }
+
+      function handleRemove(id) {
+        if (state.items.length <= 1) {
+          const item = state.items[0];
+          item.name = "";
+          item.price = "";
+          item.amount = "";
+          saveState();
+          const nodes = cardNodes.get(item.id);
+          if (nodes) {
+            nodes.nameInput.value = "";
+            nodes.priceInput.value = "";
+            nodes.amountInput.value = "";
+          }
+          updateCalculations();
+          return;
+        }
+        state.items = state.items.filter((it) => it.id !== id);
+        saveState();
+        renderCards();
+      }
+
+      function handleClear() {
+        state = defaultState();
+        saveState();
+        renderCards();
+      }
+
+      compareToggle.addEventListener("change", () => {
+        state.compare1to1 = compareToggle.checked;
+        saveState();
+        updateCalculations();
+      });
+
+      addBtn.addEventListener("click", handleAdd);
+      clearBtn.addEventListener("click", handleClear);
+
+      // Generate PNG apple-touch-icon for iOS Home Screen
+      function generateTouchIcon() {
+        try {
+          const size = 180;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          const grad = ctx.createLinearGradient(0, 0, 0, size);
+          grad.addColorStop(0, "#34c759");
+          grad.addColorStop(1, "#1f9d4c");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 9;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+
+          // Handle ring
+          ctx.beginPath();
+          ctx.arc(90, 50, 12, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Weight trapezoid
+          ctx.beginPath();
+          ctx.moveTo(62, 68);
+          ctx.lineTo(118, 68);
+          ctx.lineTo(132, 134);
+          ctx.quadraticCurveTo(134, 144, 122, 144);
+          ctx.lineTo(58, 144);
+          ctx.quadraticCurveTo(46, 144, 48, 134);
+          ctx.closePath();
+          ctx.stroke();
+
+          // Hryvnia symbol
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 44px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("₴", 90, 111);
+
+          const link = document.getElementById("apple-touch-icon");
+          if (link) link.href = canvas.toDataURL("image/png");
+        } catch {
+          // Ignore canvas errors
+        }
+      }
+
+      generateTouchIcon();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
